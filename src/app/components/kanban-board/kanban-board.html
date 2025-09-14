@@ -1,0 +1,106 @@
+<div class="kanban-container">
+  <!-- Header -->
+  <header class="kanban-header">
+    <h1>Kanban Task Manager</h1>
+    <p>Drag and drop tasks between columns to manage your workflow</p>
+  </header>
+
+  <!-- Kanban Board -->
+  <div class="kanban-board">
+    <!-- To Do Column -->
+    <div class="kanban-column">
+      <div class="column-header">
+        <h2>TO-DO</h2>
+        <span class="task-count">{{ todo.length }}</span>
+      </div>
+      <div class="task-list">
+        <div class="task-card" *ngFor="let task of todo">
+          <div class="task-accent"></div>
+          <div class="task-content">
+            <h3 class="task-title">{{ task.title }}</h3>
+            <p class="task-desc">{{ task.description }}</p>
+            <div class="task-footer">
+              <span class="priority" [ngClass]="task.priority.toLowerCase()">{{ task.priority }}</span>
+              <span class="task-date">{{ task.date }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="column-footer">
+        <button class="add-task-btn" (click)="openTaskForm('todo')">+ Add Task</button>
+      </div>
+    </div>
+
+    <!-- In Progress Column -->
+    <div class="kanban-column">
+      <div class="column-header">
+        <h2>IN PROGRESS</h2>
+        <span class="task-count">{{ inProgress.length }}</span>
+      </div>
+      <div class="task-list">
+        <div class="task-card" *ngFor="let task of inProgress">
+          <div class="task-accent"></div>
+          <div class="task-content">
+            <h3 class="task-title">{{ task.title }}</h3>
+            <p class="task-desc">{{ task.description }}</p>
+            <div class="task-footer">
+              <span class="priority" [ngClass]="task.priority.toLowerCase()">{{ task.priority }}</span>
+              <span class="task-date">{{ task.date }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="column-footer">
+        <button class="add-task-btn" (click)="openTaskForm('inProgress')">+ Add Task</button>
+      </div>
+    </div>
+
+    <!-- Done Column -->
+    <div class="kanban-column">
+      <div class="column-header">
+        <h2>DONE</h2>
+        <span class="task-count">{{ done.length }}</span>
+      </div>
+      <div class="task-list">
+        <div class="task-card" *ngFor="let task of done">
+          <div class="task-accent"></div>
+          <div class="task-content">
+            <h3 class="task-title">{{ task.title }}</h3>
+            <p class="task-desc">{{ task.description }}</p>
+            <div class="task-footer">
+              <span class="priority" [ngClass]="task.priority.toLowerCase()">{{ task.priority }}</span>
+              <span class="task-date">{{ task.date }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="column-footer">
+        <button class="add-task-btn" (click)="openTaskForm('done')">+ Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Form Modal -->
+  <div class="modal-overlay" *ngIf="showTaskForm">
+    <div class="modal">
+      <h2>Add New Task</h2>
+      <label>Title</label>
+      <input type="text" [(ngModel)]="newTaskTitle" placeholder="Enter task title">
+
+      <label>Description</label>
+      <textarea [(ngModel)]="newTaskDesc" placeholder="Enter description"></textarea>
+
+      <label>Priority</label>
+      <select [(ngModel)]="newTaskPriority">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <div class="modal-actions">
+        <button class="cancel-btn" (click)="closeTaskForm()">Cancel</button>
+        <button class="create-btn" (click)="addTask()">Create Task</button>
+      </div>
+    </div>
+  </div>
+</div>
